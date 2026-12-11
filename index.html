@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ms" data-t="l">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CERDIKITA INGAT</title>
+<meta name="theme-color" content="#0a1a33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="INGAT">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon192.png">
+<link rel="apple-touch-icon" href="icon192.png">
+<script>try{document.documentElement.dataset.t=localStorage.getItem("ingat-theme")||"l"}catch(e){}</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a1a33;--bg2:#0d3b4f;--card:#12284a;--ink:#eaf2ff;--mut:#9db4d6;--a:#2563eb;--a2:#14b8a6;--hero:linear-gradient(135deg,#123a7a,#0b6b73);--hi:#fff;--line:#25416b;--inp:#0d2142;--ok:#22c55e;--bad:#ef4444;--r:20px;--sh:0 8px 24px rgba(0,0,0,.28)}
+[data-t=p]{--bg:#fdf0f6;--bg2:#ede4ff;--card:#fff;--ink:#43285c;--mut:#8a6f9e;--a:#e0559a;--a2:#a78bfa;--hero:linear-gradient(135deg,#fbb6d6,#cdb8ff);--hi:#3b1d56;--line:#f1d5e6;--inp:#fff7fb;--sh:0 8px 24px rgba(190,100,160,.18)}
+[data-t=k]{--bg:#e3f4ff;--bg2:#fff6d6;--card:#fff;--ink:#14365c;--mut:#5b7da3;--a:#0ea5e9;--a2:#f59e0b;--hero:linear-gradient(135deg,#8fd8ff,#ffe38a);--hi:#0b2a4d;--line:#cfe7f7;--inp:#f3faff;--sh:0 8px 24px rgba(60,140,200,.18)}
+html{color-scheme:light dark}
+[data-t=p],[data-t=k]{color-scheme:light}
+body{margin:0;font:16px/1.45 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(circle at 15% 0,var(--bg2),transparent 55%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+[data-t=k] body:before{content:"";position:fixed;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#ff7a7a,#ffc94d,#7be28a,#5cc8ff,#b794ff);z-index:30}
+h1,h2,h3,p{margin:0}h1{font-size:26px}h2{font-size:19px}h3{font-size:17px}small{color:var(--mut);font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic{display:inline-block;flex:none}
+#app{display:flex;min-height:100vh}
+#side{position:fixed;inset:0 auto 0 0;width:264px;max-width:84vw;background:var(--card);border-right:1px solid var(--line);z-index:50;transform:translateX(-102%);transition:transform .25s;padding:calc(env(safe-area-inset-top) + 16px) 12px 16px;overflow:auto;box-shadow:var(--sh)}
+#side.open{transform:none}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+#ov.open{opacity:1;pointer-events:auto}
+.sb-h{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:0 6px}
+.sb-h img{width:52px;height:52px}.sb-h b{font-size:18px;line-height:1.1}.sb-h b span,.brand b span{color:var(--a2)}
+.mn{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:14px;color:var(--ink);font-weight:600;text-align:left}
+.mn.on{background:linear-gradient(90deg,var(--a),var(--a2));color:#fff}
+.mn:hover:not(.on){background:var(--inp)}
+#main{flex:1;min-width:0;width:100%;max-width:760px;margin:0 auto;padding:0 14px calc(92px + env(safe-area-inset-bottom))}
+#top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 0 8px;position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 70%,transparent)}
+.brand{display:flex;align-items:center;gap:8px;flex:1;min-width:0}.brand img{width:40px;height:40px}.brand b{font-size:17px;line-height:1.05;white-space:nowrap}
+.ib{width:44px;height:44px;border-radius:14px;background:var(--card);display:grid;place-items:center;box-shadow:var(--sh);color:var(--ink);flex:none}
+#n{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));display:flex;justify-content:space-around;background:var(--card);border-radius:26px;padding:6px;box-shadow:var(--sh);border:1px solid var(--line);z-index:30}
+#n button{flex:1;display:grid;place-items:center;gap:1px;padding:7px 2px;border-radius:20px;font-size:11px;color:var(--mut);font-weight:600}
+#n button.on{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff}
+.card{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--sh);border:1px solid var(--line);margin-bottom:12px}
+.hero{background:var(--hero);color:var(--hi);border:0;position:relative;overflow:hidden;padding:16px}
+.hero small{color:inherit;opacity:.8}
+.hero .mc{position:absolute;right:10px;top:10px;width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.7);animation:fl 3.5s ease-in-out infinite;cursor:pointer}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.hero .tx{max-width:calc(100% - 124px);min-height:100px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.st{background:rgba(255,255,255,.2);border-radius:14px;padding:8px;text-align:center}.st b{display:block;font-size:20px}.st small{font-size:11px}
+.bar{height:10px;border-radius:9px;background:rgba(127,127,127,.25);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--a2),var(--a));transition:width .5s}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.big button{border-radius:22px;padding:18px 8px;color:#fff;font-weight:800;display:grid;gap:6px;place-items:center;box-shadow:var(--sh);font-size:16px}
+.big .b1{background:linear-gradient(135deg,var(--a),var(--a2))}.big .b2{background:linear-gradient(135deg,var(--a2),#a78bfa)}
+[data-t=k] .big .b1{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#4a2d00}[data-t=k] .big .b2{background:linear-gradient(135deg,#f9a8d4,#f472b6)}
+.go,.btn{border-radius:16px;padding:13px 18px;font-weight:700;display:inline-flex;gap:8px;align-items:center;justify-content:center;background:var(--inp);border:1px solid var(--line)}
+.go{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;border:0;box-shadow:var(--sh)}
+.go[disabled],.btn[disabled]{opacity:.5}
+.danger{color:var(--bad)}.full{width:100%}
+.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}.g{flex:1;min-width:0}.wrap{flex-wrap:wrap}
+.cols{display:grid;gap:12px}
+.task{display:flex;gap:10px;align-items:center;padding:10px}
+.task .g{cursor:pointer}.task b{display:block;overflow:hidden;text-overflow:ellipsis}
+.task.done b{text-decoration:line-through;opacity:.55}
+.task.late{border-color:var(--bad)}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--a2);display:grid;place-items:center;flex:none;color:#fff}.done .chk{background:var(--ok);border-color:var(--ok)}
+.ico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex:none;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--inp);flex:none}
+.tag.p1{background:#fde68a;color:#78350f}.tag.p2{background:#fecaca;color:#7f1d1d}
+.xpb{font-size:12px;font-weight:800;color:var(--a2);flex:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap;flex:none}
+.chip.on{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;border-color:transparent}
+input,select,textarea{width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--inp);outline:0}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--a2);outline-offset:1px}
+textarea{resize:vertical;min-height:72px}
+input[type=checkbox],input[type=radio],input[type=range]{width:auto;padding:0}
+label.f{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts label{cursor:pointer}.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:block;padding:9px 14px;border-radius:14px;background:var(--inp);border:1px solid var(--line);font-weight:600;font-size:14px}
+.opts input:checked+span{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;border-color:transparent}
+.opts input:focus-visible+span{outline:2px solid var(--a2)}
+.sw{position:relative;display:inline-block;width:50px;height:30px;flex:none}.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:99px;background:var(--line);transition:.2s}.sw i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--a2)}.sw input:checked+i:after{left:23px}
+dialog{border:0;border-radius:26px 26px 0 0;padding:18px;background:var(--card);color:var(--ink);width:min(560px,100%);max-height:92vh;margin:auto auto 0;box-shadow:var(--sh)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog h2{margin-bottom:6px}
+@media(min-width:700px){dialog{border-radius:26px;margin:auto}}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal b{font-size:12px;color:var(--mut);padding:4px 0}
+.cal button{aspect-ratio:1;border-radius:50%;font-weight:600;position:relative;display:grid;place-items:center}
+.cal button.td{outline:2px solid var(--a2)}.cal button.sel{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff}
+.cal button.has:after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--a)}
+.cal button.sel.has:after{background:#fff}.cal button.we{color:var(--bad)}
+.tl{border-left:3px solid var(--line);margin-left:8px;padding-left:12px}
+.tl h3{font-size:14px;color:var(--mut);margin:12px 0 6px}
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.bd{text-align:center;padding:12px 8px}.bd .em{font-size:38px}.bd.lock{opacity:.5;filter:grayscale(1)}.bd small{display:block}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cats .card{text-align:center;margin:0}.cats .ico{margin:0 auto 6px;width:52px;height:52px;font-size:26px}
+.sm{padding:7px 10px;font-size:13px;border-radius:12px}
+.th{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.th button{border-radius:20px;overflow:hidden;border:3px solid transparent;background:var(--card);box-shadow:var(--sh);padding:8px 4px 10px;font-weight:800;font-size:13px}
+.th button.on{border-color:var(--a2)}.th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;margin-bottom:6px}
+.lnk{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left;font-weight:600}.lnk:last-child{border:0}
+.trk{display:grid;grid-template-columns:1fr 1fr;gap:8px}.trk button{padding:12px;border-radius:16px;background:var(--inp);border:2px solid transparent;text-align:left;font-weight:700}.trk button.on{border-color:var(--a2)}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#111827;color:#fff;padding:11px 16px;border-radius:16px;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;font-weight:600}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:95}
+#lv{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.55);z-index:80}#lv.on{display:grid}
+#lv div{background:var(--card);border-radius:28px;padding:24px;text-align:center;max-width:300px}#lv img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+#al{text-align:center}.ring{width:76px;height:76px;margin:6px auto;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;display:grid;place-items:center;animation:rg .6s infinite alternate}@keyframes rg{to{transform:rotate(14deg)}}
+.col{display:grid;gap:8px;margin-top:14px}
+.ob{text-align:center;padding-top:calc(env(safe-area-inset-top) + 24px)}.ob img.lg{width:150px;height:150px}.ob .th{margin:14px 0}
+.note{font-size:13px;color:var(--mut);background:var(--inp);padding:10px;border-radius:12px;margin:8px 0}
+.mic{width:110px;height:110px;border-radius:50%;margin:10px auto;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;box-shadow:var(--sh)}.mic.rec{background:var(--bad);animation:rg .5s infinite alternate}
+.lock-c{text-align:center;padding:20px 10px}
+.rm *,.rm *:before,.rm *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(min-width:900px){#side{transform:none;box-shadow:none;max-width:264px}#ov{display:none}#app{padding-left:264px}#n{display:none}#main{padding-bottom:30px;max-width:880px}.hbg{display:none}.cols{grid-template-columns:1fr 1fr}.badges{grid-template-columns:repeat(3,1fr)}.cats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:380px){.hero .mc{width:84px;height:84px}.hero .tx{max-width:calc(100% - 94px)}.brand b{font-size:15px}}
+.onb #side,.onb #top,.onb #n,.onb #ov{display:none}.onb{padding-left:0!important}
+
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="side" aria-label="Menu utama"></aside><div id="ov"></div>
+<div id="main"><header id="top"></header><main id="m"></main></div>
+<nav id="n" aria-label="Navigasi bawah"></nav>
+</div>
+<dialog id="d"></dialog><dialog id="al"></dialog><dialog id="cfm"></dialog>
+<div id="toast" role="status" aria-live="polite"></div><canvas id="cf" aria-hidden="true"></canvas><div id="lv"></div>
+<script>
+'use strict';
+const IMG={logo:'logo.webp',l:'l.webp',p:'p.webp',k:'k.webp'};
+const $=s=>document.querySelector(s);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=(d=new Date)=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const dt=s=>new Date(s+'T12:00');
+const fD=(s,o={weekday:'long',day:'numeric',month:'long',year:'numeric'})=>dt(s).toLocaleDateString('ms-MY',o);
+const uid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clean=s=>String(s??'').replace(/[^a-z0-9]/gi,'').slice(0,40);
+const DRE=/^\d{4}-\d\d-\d\d$/;
+const IC={menu:'M4 6h16M4 12h16M4 18h16',home:'M3 11l9-8 9 8M5 9.5V20h14V9.5',list:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',trophy:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M10 17h4',gear:'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6',plan:'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',tag:'M3 12V4h8l10 10-8 8zM7.5 8.5h.01',lock:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',pal:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-5-4-11-8-11zM7.5 11h.01M10 7h.01M14.5 7h.01',mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4',plus:'M12 5v14M5 12h14',bell:'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',x:'M6 6l12 12M18 6L6 18',check:'M5 12l5 5 9-10',back:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',play:'M7 5l12 7-12 7z',vol:'M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6',mute:'M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6',music:'M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3M19 16a3 3 0 1 1-3-3',dl:'M12 4v11M7 11l5 5 5-5M5 20h14',ul:'M12 16V5M7 9l5-5 5 5M5 20h14',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',eyeo:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM3 3l18 18',trash:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',edit:'M4 20h4L19 9l-4-4L4 16z',copy:'M9 9h10v11H9zM5 15V4h10',star:'M12 3l2.8 5.9 6.2.8-4.6 4.3 1.2 6.2L12 17.2 6.4 20.2l1.2-6.2L3 9.7l6.2-.8z',flame:'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z',up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',shield:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',info:'M12 8h.01M11 12h1v5h1M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0'};
+const I=(n,s=22)=>`<svg class=ic width=${s} height=${s} viewBox="0 0 24 24" aria-hidden=true><path d="${IC[n]||''}"/></svg>`;
+const T={l:'Lelaki',p:'Perempuan',k:'Kanak-kanak'};
+const TD={l:['Cool & Modern','Navy, biru, teal'],p:['Sweet & Lovely','Lavender, pink, peach'],k:['Fun & Playful','Pastel pelangi, kuning']};
+const P={Biasa:10,Penting:20,Segera:30};
+const LV=['Pemula','Mula Konsisten','Berdisiplin','Hebat Mengurus','Master Disiplin'];
+const tahap=x=>Math.floor(x/150)+1;
+const lvName=t=>LV[Math.min(4,Math.floor((t-1)/3))];
+const DC=[['kerja','Kerja','💼','#2563eb'],['bisnes','Bisnes','🏪','#f59e0b'],['keluarga','Keluarga','👨‍👩‍👧','#a855f7'],['peribadi','Peribadi','🙂','#ec4899'],['kewangan','Kewangan','👛','#eab308'],['kesihatan','Kesihatan','💚','#22c55e'],['pendidikan','Pendidikan','📚','#14b8a6'],['lain','Lain-lain','⭐','#64748b']];
+const BD=[['pertama','🌟','Lencana Pertama','Selesaikan 1 misi',S=>dn(S)>=1],['konsisten','📅','Konsisten','Streak 3 hari',S=>stk(S)>=3],['tujuh','🔥','7 Hari Berturut','Streak 7 hari',S=>stk(S)>=7],['pantas','🚀','Pantas Bertindak','Selesaikan misi Segera',S=>S.tasks.some(t=>t.xp&&t.pri=='Segera')],['hebat','📓','Penyusun Hebat','Cipta 10 misi',S=>S.tasks.length>=10],['sepuluh','🎯','10 Misi','Selesaikan 10 misi',S=>dn(S)>=10],['lima','🏆','50 Misi','Selesaikan 50 misi',S=>dn(S)>=50],['xp500','⭐','500 XP','Kumpul 500 XP',S=>S.xp>=500],['xp1000','💎','1000 XP','Kumpul 1000 XP',S=>S.xp>=1000],['sempurna','🌈','Hari Sempurna','Semua misi sehari selesai',S=>Object.keys(S.bonus).length>0],['peti','🔐','Penjaga Peti','Guna Peti Simpanan',S=>!!S.vaultUsed],['backup','🛡️','Berhati-hati','Buat backup data',S=>!!S.lastBackup]];
+const dn=S=>S.tasks.filter(t=>t.xp).length;
+const stk=S=>{let n=0,d=new Date();if(!S.days[iso(d)])d.setDate(d.getDate()-1);while(S.days[iso(d)]){n++;d.setDate(d.getDate()-1)}return n};
+const def=()=>({v:2,theme:'',name:'',cats:DC.map(([id,n,i,c])=>({id,n,i,c})),tasks:[],xp:0,bonus:{},days:{},log:[],badges:{},notes:{},focus:{},audio:{sfx:1,music:0,vol:.6,track:0,mute:0},notif:1,rm:0,vaultUsed:0,lastBackup:0,saved:0});
+function norm(o){o=o&&typeof o==='object'?o:{};const R=def(),str=(v,n)=>String(v??'').slice(0,n),num=(v,a=0,b=1e12)=>Math.min(b,Math.max(a,+v||0));
+R.theme=T[o.theme]?o.theme:'';R.name=str(o.name,30);
+if(Array.isArray(o.cats)&&o.cats.length){const seen=new Set();R.cats=o.cats.slice(0,40).map(c=>{c=c||{};let id=clean(c.id)||uid();while(seen.has(id))id=uid();seen.add(id);return{id,n:str(c.n,30).trim()||'Kategori',i:str(c.i,4)||'⭐',c:/^#[0-9a-f]{6}$/i.test(c.c)?c.c:'#64748b'}})}
+const ids=new Set(R.cats.map(c=>c.id)),byN=Object.fromEntries(R.cats.map(c=>[c.n,c.id]));
+R.tasks=(Array.isArray(o.tasks)?o.tasks:[]).slice(0,5000).map(t=>{t=t||{};return{id:clean(t.id)||uid(),title:str(t.title,200).trim(),note:str(t.note,2000),date:DRE.test(t.date)?t.date:iso(),time:/^\d\d:\d\d$/.test(t.time)?t.time:'',cat:ids.has(t.cat)?t.cat:(byN[t.cat]||R.cats[0].id),pri:P[t.pri]?t.pri:'Biasa',rep:['d','w','m'].includes(t.rep)?t.rep:'',rem:!!t.rem,snd:t.snd=='alarm'?'alarm':'rem',done:!!t.done,xp:t.xp?1:0,next:t.next?1:0,fired:num(t.fired),snooze:num(t.snooze),day:num(t.day,0,31),doneAt:num(t.doneAt)}}).filter(t=>t.title);
+{const s=new Set();R.tasks.forEach(t=>{while(s.has(t.id))t.id=uid();s.add(t.id)})}
+R.xp=num(o.xp,0,1e9)|0;
+for(const k of['bonus','days']){const q=o[k]&&typeof o[k]==='object'?o[k]:{};for(const d in q)if(DRE.test(d)&&q[d])R[k][d]=1}
+R.log=(Array.isArray(o.log)?o.log:[]).slice(0,300).map(l=>({ts:num(l&&l.ts),t:str(l&&l.t,80),xp:num(l&&l.xp,0,1e6)|0}));
+if(o.badges&&typeof o.badges==='object')BD.forEach(b=>{if(o.badges[b[0]])R.badges[b[0]]=num(o.badges[b[0]])||1});
+for(const d in(o.notes||{}))if(DRE.test(d))R.notes[d]=str(o.notes[d],5000);
+for(const d in(o.focus||{}))if(DRE.test(d)&&Array.isArray(o.focus[d]))R.focus[d]=[0,1,2].map(i=>str(o.focus[d][i],100));
+const a=o.audio||{};R.audio={sfx:a.sfx===0||a.sfx===false?0:1,music:a.music?1:0,vol:num(a.vol??.6,0,1),track:num(a.track,0,3)|0,mute:a.mute?1:0};
+R.notif=o.notif===0||o.notif===false?0:1;R.rm=o.rm?1:0;R.vaultUsed=o.vaultUsed?1:0;R.lastBackup=num(o.lastBackup);R.saved=num(o.saved);return R}
+let S=def(),db=null,pend=0;
+const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('ingat',2);r.onupgradeneeded=()=>{const d=r.result;['s','v'].forEach(n=>d.objectStoreNames.contains(n)||d.createObjectStore(n))};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const idb=(st,mode,fn)=>new Promise((ok,no)=>{const t=db.transaction(st,mode),r=fn(t.objectStore(st));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)});
+function save(){S.saved=Date.now();if(!db)return;idb('s','readwrite',o=>o.put(S,'state')).catch(()=>X.toast('Gagal menyimpan. Semak ruang storan peranti.'))}
+/* ===== AUDIO ===== */
+const A={ctx:null,nodes:[],until:0,pr:0,alarm:null,mt:0,run:0};
+const RM=()=>S.rm||matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ac(){if(!A.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;A.ctx=new C();A.m=A.ctx.createGain();A.m.connect(A.ctx.destination);A.mg=A.ctx.createGain();A.mg.connect(A.m)}if(A.ctx.state==='suspended')A.ctx.resume();A.m.gain.value=S.audio.mute?0:S.audio.vol;A.mg.gain.value=.35;return A.ctx}
+const SQ={click:[1,[[880,.04]]],menu:[1,[[520,.05],[660,.06]]],save:[2,[[660,.08],[880,.1]]],add:[2,[[523,.07],[659,.07],[784,.1]]],done:[3,[[784,.09],[1047,.09],[1319,.16]]],xp:[3,[[1047,.06],[1319,.08]]],badge:[4,[[659,.1],[784,.1],[988,.1],[1319,.25]]],level:[5,[[523,.1],[659,.1],[784,.1],[1047,.1],[1319,.3]]],reminder:[6,[[784,.15],[0,.05],[988,.15],[0,.05],[784,.2]]],alarm:[7,[[1047,.12],[0,.06],[1047,.12],[0,.06],[1047,.12],[0,.4]]]};
+function sfx(n,force){const a=S.audio;if(!a.sfx||a.mute)return;const q=SQ[n],c=q&&ac();if(!c)return;const now=c.currentTime;if(now<A.until&&q[0]<=A.pr&&!force)return;A.nodes.forEach(o=>{try{o.stop()}catch(e){}});A.nodes=[];let t=now+.01;for(const[f,d]of q[1]){if(f){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(A.m);o.start(t);o.stop(t+d+.02);A.nodes.push(o)}t+=d}A.until=t;A.pr=q[0]}
+function alarmOn(){alarmOff();let n=0;const f=()=>{sfx('alarm',1);if(++n>25)alarmOff()};f();A.alarm=setInterval(f,1000)}
+function alarmOff(){clearInterval(A.alarm);A.alarm=null;A.nodes.forEach(o=>{try{o.stop()}catch(e){}});A.nodes=[];A.until=0;A.pr=0}
+const TR=[{n:'Melodi Ceria',s:'Ceria',bpm:116,r:261.63,sc:[0,2,4,7,9,12],w:'triangle',sd:7,e:'🌄'},{n:'Bintang Malam',s:'Fokus',bpm:72,r:220,sc:[0,3,5,7,10,12],w:'sine',sd:21,e:'🌙'},{n:'Ombak Tenang',s:'Tenang',bpm:84,r:196,sc:[0,2,4,7,9,11],w:'sine',sd:33,e:'🌊'},{n:'Hutan Damai',s:'Santai',bpm:96,r:246.94,sc:[0,2,5,7,9,12],w:'triangle',sd:45,e:'🌲'}];
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function musicStop(){clearTimeout(A.mt);A.run=0}
+function musicApply(){musicStop();const a=S.audio;if(!a.music||a.mute||document.hidden||!A.ctx)return;const c=ac(),k=TR[a.track],r=rng(k.sd);let i=2;const pat=Array.from({length:16},()=>{i=Math.max(0,Math.min(k.sc.length-1,i+Math.round((r()-.5)*3)));return r()<.7?k.sc[i]:null});let step=0,nx=c.currentTime+.1;A.run=1;const tick=()=>{if(!A.run)return;while(nx<c.currentTime+.35){const dur=60/k.bpm/2,s=step%16,p=pat[s];if(p!=null)nt(k.r*Math.pow(2,p/12)*2,nx,dur*1.6,k.w,.12);if(s%8==0)nt(k.r/2,nx,dur*6,'sine',.14);step++;nx+=dur}A.mt=setTimeout(tick,100)};tick()}
+function nt(f,t,d,w,v){const c=A.ctx,o=c.createOscillator(),g=c.createGain();o.type=w;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(A.mg);o.start(t);o.stop(t+d+.05)}
+
+/* ===== APP ===== */
+let tab='utama',sel=iso(),cmo=iso().slice(0,7),pd=iso(),fl='Hari Ini',fq='',fc='',srt='tarikh',bf='Semua',ob='',lastTab='';
+const MENU=[['utama','Utama','home'],['planner','Planner','plan'],['kalendar','Kalendar','cal'],['misi','Semua Misi','list'],['pencapaian','Pencapaian','trophy'],['kategori','Kategori Saya','tag'],['peti','Peti Simpanan','lock'],['tema','Tema','pal'],['tetapan','Tetapan','gear']];
+const SUB={notif:'Pemberitahuan',bunyi:'Bunyi & Muzik',data:'Backup & Eksport Data',privasi:'Privasi',tentang:'Tentang'};
+const BN=[['utama','Utama','home'],['misi','Misi','list'],['kalendar','Kalendar','cal'],['pencapaian','Capaian','trophy'],['tetapan','Tetapan','gear']];
+const addD=(s,n)=>iso(new Date(dt(s).getTime()+n*864e5));
+const cmp=(a,b)=>(a.date+(a.time||'99:99')).localeCompare(b.date+(b.time||'99:99'));
+const catOf=id=>S.cats.find(c=>c.id==id)||S.cats[0];
+const mc=()=>IMG[S.theme||ob||'l'];
+const bar=p=>`<div class=bar><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
+const sw=(on,fn)=>`<label class=sw><input type=checkbox ${on?'checked':''} onchange="${fn}"><i></i></label>`;
+const rad=(n,v,l,c)=>`<label><input type=radio name=${n} value="${E(v)}" ${c?'checked':''}><span>${l}</span></label>`;
+const tag=t=>t.pri=='Biasa'?'':`<span class="tag p${t.pri=='Segera'?2:1}">${t.pri}</span>`;
+function item(t){const c=catOf(t.cat),td=iso(),late=!t.done&&t.date<td;return`<div class="card task ${t.done?'done':''} ${late?'late':''}"><button class=chk aria-label="${t.done?'Buka semula':'Tanda selesai'}" onclick="X.toggle('${t.id}')">${t.done?I('check',18):''}</button><div class=ico style="--c:${E(c.c)}">${E(c.i)}</div><div class=g role=button tabindex=0 onclick="X.form('${t.id}')" onkeydown="event.key=='Enter'&&X.form('${t.id}')"><b>${E(t.title)}</b><small>${E(fD(t.date,{day:'numeric',month:'short'}))}${t.time?' · '+E(t.time):''} · ${E(c.n)}${late?' · Tertunggak':''}${t.rem?' · 🔔':''}</small></div>${tag(t)}<span class=xpb>+${P[t.pri]}</span></div>`}
+const empty=(m,b=1)=>`<div class="card" style="text-align:center"><img src="${mc()}" width=84 height=84 style="border-radius:50%;object-fit:cover" alt=""><p style="margin:8px 0"><b>${m}</b></p>${b?`<button class=go onclick="X.form()">${I('plus',18)} Tambah Misi</button>`:''}</div>`;
+const greet=()=>{const h=new Date().getHours();return h<11?'Selamat pagi':h<15?'Selamat tengah hari':h<19?'Selamat petang':'Selamat malam'};
+function utama(){const td=iso(),a=S.tasks.filter(t=>t.date==td).sort(cmp),n=a.filter(t=>t.done).length,tp=tahap(S.xp),late=S.tasks.filter(t=>!t.done&&t.date<td).length;
+const now=Date.now(),up=S.tasks.filter(t=>t.rem&&!t.done&&t.time&&new Date(t.date+'T'+t.time).getTime()>=now-36e5).sort(cmp).slice(0,3);
+const mon=addD(td,-((dt(td).getDay()+6)%7)),wk=[...Array(7)].map((_,i)=>addD(mon,i));
+return`<section class="card hero"><img class=mc src="${mc()}" alt="Maskot" onclick="X.cheer()"><div class=tx><small>${greet()}</small><h1>${E(S.name||'Kawan')}!</h1><small>${E(fD(td))}</small></div><div class=stats><div class=st><b>${S.xp}</b><small>Jumlah XP</small></div><div class=st><b>${tp}</b><small>${lvName(tp)}</small></div><div class=st><b>${stk(S)}${I('flame',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')}</b><small>Streak</small></div></div>${bar(S.xp%150/150*100)}<small>${S.xp%150} / 150 XP ke tahap ${tp+1}</small></section>
+<div class=big><button class=b1 onclick="X.form()">${I('plus',30)}Tambah Misi</button><button class=b2 onclick="X.voice()">${I('mic',30)}Tekan &amp; Cakap</button></div>
+${late?`<button class="card full" style="text-align:left;border-color:var(--bad)" onclick="fl='Tertunggak';X.go('misi')"><b>${late} misi tertunggak</b> <small>· ketik untuk lihat</small></button>`:''}
+<div class=cols><section><div class="row sp"><h2>Misi Hari Ini</h2><b>${n}/${a.length}</b></div>${bar(a.length?n/a.length*100:0)}${a.length?a.slice(0,5).map(item).join('')+(a.length>5?`<button class="btn full" onclick="fl='Hari Ini';X.go('misi')">+${a.length-5} lagi</button>`:''):empty('Tiada misi hari ini. Mulakan dengan satu langkah kecil!')}</section>
+<section><h2 style="margin-bottom:8px">Peringatan Terdekat</h2>${up.length?up.map(t=>`<div class="card row" onclick="X.form('${t.id}')" style="cursor:pointer">${I('bell',24)}<div class=g><b>${E(t.time)} · ${E(t.title)}</b><small>${E(fD(t.date,{weekday:'short',day:'numeric',month:'short'}))}${t.snd=='alarm'?' · Alarm':''}</small></div></div>`).join(''):'<div class=card><small>Tiada peringatan akan datang.</small></div>'}
+<div class="row sp" style="margin-top:6px"><h2>Kalendar</h2><button class="btn sm" onclick="X.go('kalendar')">Buka</button></div><div class=card><div class=cal>${['Isn','Sel','Rab','Kha','Jum','Sab','Aha'].map(x=>`<b>${x}</b>`).join('')}${wk.map(d=>`<button class="${d==td?'td':''} ${S.tasks.some(t=>t.date==d)?'has':''}" onclick="sel='${d}';cmo='${d.slice(0,7)}';X.go('kalendar')" aria-label="${E(fD(d))}">${+d.slice(8)}</button>`).join('')}</div></div></section></div>`}
+function misi(){const td=iso(),tm=addD(td,1),F={'Hari Ini':t=>t.date==td,'Esok':t=>t.date==tm,'Minggu Ini':t=>t.date>=td&&t.date<=addD(td,6),'Akan Datang':t=>t.date>td&&!t.done,'Tertunggak':t=>t.date<td&&!t.done,'Selesai':t=>t.done,'Semua':()=>1};
+const q=fq.toLowerCase();let a=S.tasks.filter(F[fl]||F.Semua).filter(t=>!fc||t.cat==fc).filter(t=>!q||(t.title+' '+t.note).toLowerCase().includes(q));
+const R={Segera:0,Penting:1,Biasa:2};a.sort(srt=='keutamaan'?(x,y)=>R[x.pri]-R[y.pri]||cmp(x,y):cmp);
+return`<h1 style="margin:6px 0 10px">Semua Misi</h1><div class=chips>${Object.keys(F).map(k=>`<button class="chip ${fl==k?'on':''}" onclick="fl='${k}';X.view()">${k}</button>`).join('')}</div>
+<input type=search placeholder="Cari misi..." value="${E(fq)}" onchange="fq=this.value;X.view()" aria-label="Cari misi"><div class=row style="margin:8px 0 12px"><select aria-label="Kategori" onchange="fc=this.value;X.view()"><option value="">Semua kategori</option>${S.cats.map(c=>`<option value="${E(c.id)}" ${fc==c.id?'selected':''}>${E(c.i+' '+c.n)}</option>`).join('')}</select><select aria-label="Susun" onchange="srt=this.value;X.view()"><option value=tarikh ${srt=='tarikh'?'selected':''}>Susun: Tarikh</option><option value=keutamaan ${srt=='keutamaan'?'selected':''}>Susun: Keutamaan</option></select></div>
+${a.length?a.map(item).join(''):empty('Tiada misi dalam paparan ini.')}<div style="height:8px"></div><button class="go full" onclick="X.form()">${I('plus',18)} Tambah Misi</button>`}
+function planner(){const a=S.tasks.filter(t=>t.date==pd).sort(cmp),n=a.filter(t=>t.done).length,f=S.focus[pd]||['','',''],per=t=>!t.time?'Sepanjang hari':t.time<'12:00'?'Pagi':t.time<'15:00'?'Tengah Hari':t.time<'19:00'?'Petang':'Malam',em={'Sepanjang hari':'🗓️',Pagi:'🌅','Tengah Hari':'☀️',Petang:'🌇',Malam:'🌙'};
+return`<div class="row sp" style="margin:6px 0 10px"><button class=ib onclick="X.pd(-1)" aria-label="Hari sebelum">${I('back')}</button><div style="text-align:center"><h2>Planner Harian</h2><small>${E(fD(pd))}</small></div><button class=ib onclick="X.pd(1)" aria-label="Hari seterusnya">${I('next')}</button></div>
+${pd!=iso()?`<button class="btn full" style="margin-bottom:10px" onclick="pd=iso();X.view()">Kembali ke hari ini</button>`:''}
+<div class=card><div class="row sp"><b>Progress Harian</b><b>${n}/${a.length}</b></div>${bar(a.length?n/a.length*100:0)}</div>
+<div class=card><h3>Fokus Hari Ini</h3><small>Tiga perkara terpenting</small>${[0,1,2].map(i=>`<input style="margin-top:8px" maxlength=100 placeholder="${i+1}. Fokus..." value="${E(f[i])}" onchange="X.focus(${i},this.value)" aria-label="Fokus ${i+1}">`).join('')}</div>
+<div class=card><div class="row sp"><h3>Jadual</h3><button class="btn sm" onclick="X.form()">${I('plus',16)} Misi</button></div>${a.length?['Sepanjang hari','Pagi','Tengah Hari','Petang','Malam'].map(p=>{const g=a.filter(t=>per(t)==p);return g.length?`<div class=tl><h3>${em[p]} ${p}</h3>${g.map(item).join('')}</div>`:''}).join(''):'<small>Tiada misi pada hari ini.</small>'}</div>
+<div class=card><h3>Nota Harian</h3><textarea rows=4 maxlength=5000 placeholder="Tulis nota ringkas..." onchange="X.note(this.value)" aria-label="Nota harian">${E(S.notes[pd]||'')}</textarea></div>`}
+function kalendar(){const[y,m]=cmo.split('-').map(Number),off=(new Date(y,m-1,1).getDay()+6)%7,nd=new Date(y,m,0).getDate(),td=iso(),pad=n=>String(n).padStart(2,'0');
+const cells=[...Array(off)].map(()=>'<i></i>').concat([...Array(nd)].map((_,i)=>{const d=`${y}-${pad(m)}-${pad(i+1)}`,wd=(off+i)%7;return`<button class="${d==td?'td':''} ${d==sel?'sel':''} ${S.tasks.some(t=>t.date==d)?'has':''} ${wd>=5?'we':''}" onclick="sel='${d}';X.view()" aria-label="${E(fD(d))}">${i+1}</button>`}));
+const a=S.tasks.filter(t=>t.date==sel).sort(cmp),up=S.tasks.filter(t=>!t.done&&t.date>td).sort(cmp).slice(0,5);
+return`<div class="row sp" style="margin:6px 0 10px"><button class=ib onclick="X.cm(-1)" aria-label="Bulan sebelum">${I('back')}</button><h2>${E(new Date(y,m-1,1).toLocaleDateString('ms-MY',{month:'long',year:'numeric'}))}</h2><button class=ib onclick="X.cm(1)" aria-label="Bulan seterusnya">${I('next')}</button></div>
+<div class=card><div class=cal>${['Isn','Sel','Rab','Kha','Jum','Sab','Aha'].map(x=>`<b>${x}</b>`).join('')}${cells.join('')}</div><button class="btn full sm" style="margin-top:8px" onclick="sel=iso();cmo=sel.slice(0,7);X.view()">Hari Ini</button></div>
+<div class="row sp"><h2>Agenda ${E(fD(sel,{day:'numeric',month:'long'}))}</h2><button class="go sm" onclick="X.form()">${I('plus',16)} Tambah</button></div><div style="height:8px"></div>${a.length?a.map(item).join(''):'<div class=card><small>Tiada misi pada tarikh ini.</small></div>'}
+<h2 style="margin:12px 0 8px">Akan Datang</h2>${up.length?up.map(item).join(''):'<div class=card><small>Tiada misi akan datang.</small></div>'}`}
+function pencapaian(){const tp=tahap(S.xp),own=BD.filter(b=>S.badges[b[0]]).length,L=bf=='Semua'?BD:BD.filter(b=>bf=='Diperoleh'?S.badges[b[0]]:!S.badges[b[0]]);
+return`<h1 style="margin:6px 0 10px">Pencapaian</h1><section class="card hero"><div class=row><img src="${mc()}" width=70 height=70 style="border-radius:50%;object-fit:cover;border:3px solid #fff8" alt=""><div class=g><small>Jumlah XP</small><h1>${S.xp} XP</h1><small>Tahap ${tp} · ${lvName(tp)}</small></div></div>${bar(S.xp%150/150*100)}<small>${150-S.xp%150} XP lagi ke tahap ${tp+1}</small><div class=stats style="grid-template-columns:1fr 1fr"><div class=st><b>${stk(S)} hari</b><small>Streak</small></div><div class=st><b>${dn(S)}</b><small>Misi selesai</small></div></div></section>
+<div class="row sp"><h2>Galeri Lencana</h2><small>${own}/${BD.length}</small></div><div class=chips>${['Semua','Diperoleh','Belum Diperoleh'].map(k=>`<button class="chip ${bf==k?'on':''}" onclick="bf='${k}';X.view()">${k}</button>`).join('')}</div>
+<div class=badges>${L.map(b=>`<div class="card bd ${S.badges[b[0]]?'':'lock'}"><div class=em>${b[1]}</div><b>${b[2]}</b><small>${b[3]}</small><small>${S.badges[b[0]]?'✔ '+E(new Date(S.badges[b[0]]).toLocaleDateString('ms-MY')):'Belum diperoleh'}</small></div>`).join('')}</div>
+<h2 style="margin:12px 0 8px">Sejarah Ganjaran</h2>${S.log.length?`<div class=card>${S.log.slice(0,30).map(l=>`<div class="row sp" style="padding:7px 0;border-bottom:1px solid var(--line)"><div class=g><b style="font-size:14px">${E(l.t)}</b><br><small>${E(new Date(l.ts).toLocaleString('ms-MY',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small></div><span class=xpb>+${l.xp} XP</span></div>`).join('')}</div>`:'<div class=card><small>Belum ada ganjaran. Selesaikan misi pertama anda!</small></div>'}`}
+function kategori(){return`<h1 style="margin:6px 0 10px">Kategori Saya</h1><div class=cats>${S.cats.map((c,i)=>`<div class=card><div class=ico style="--c:${E(c.c)}">${E(c.i)}</div><b>${E(c.n)}</b><br><small>${S.tasks.filter(t=>t.cat==c.id).length} misi</small><div class="row" style="justify-content:center;margin-top:8px;flex-wrap:wrap"><button class="btn sm" onclick="X.catForm('${c.id}')" aria-label="Ubah ${E(c.n)}">${I('edit',15)}</button><button class="btn sm" onclick="X.catMove('${c.id}',-1)" ${i?'':'disabled'} aria-label="Naik">${I('up',15)}</button><button class="btn sm" onclick="X.catMove('${c.id}',1)" ${i<S.cats.length-1?'':'disabled'} aria-label="Turun">${I('down',15)}</button><button class="btn sm danger" onclick="X.catDel('${c.id}')" aria-label="Padam ${E(c.n)}">${I('trash',15)}</button></div></div>`).join('')}</div><button class="go full" style="margin-top:12px" onclick="X.catForm()">${I('plus',18)} Tambah Kategori</button>`}
+function tema(){return`<h1 style="margin:6px 0 4px">Tema &amp; Personalisasi</h1><small>Pilih tema. Seluruh paparan, maskot dan warna akan berubah.</small><div class=th style="margin-top:12px">${Object.keys(T).map(k=>`<button class="${S.theme==k?'on':''}" onclick="X.setT('${k}')" aria-pressed="${S.theme==k}"><img src="${IMG[k]}" alt=""><div>${T[k].toUpperCase()}</div><small>${TD[k][0]}</small></button>`).join('')}</div>`}
+function tetapan(){const L=(k,i,t)=>`<button class=lnk onclick="X.go('${k}')">${I(i)}<span class=g>${t}</span>${I('next',18)}</button>`;
+return`<h1 style="margin:6px 0 10px">Tetapan</h1><div class=card><label class=f style="margin-top:0" for=nm>Nama anda</label><input id=nm maxlength=30 value="${E(S.name)}" placeholder="Nama (pilihan)" onchange="X.name(this.value)"></div><div class=card style="padding:6px 14px">${L('notif','bell','Pemberitahuan &amp; Alarm')}${L('bunyi','music','Bunyi &amp; Muzik')}${L('tema','pal','Tema &amp; Personalisasi')}${L('data','dl','Backup &amp; Eksport Data')}${L('privasi','shield','Privasi')}${L('tentang','info','Tentang CERDIKITA INGAT')}</div><div class="card row sp"><div><b>Kurangkan animasi</b><br><small>Matikan gerakan &amp; confetti</small></div>${sw(S.rm,"X.rm(this.checked)")}</div>`}
+function notif(){const p='Notification'in window?Notification.permission:'tiada',ps={granted:'Dibenarkan',denied:'Disekat (ubah dalam tetapan pelayar)',default:'Belum diminta',tiada:'Tidak disokong pelayar ini'}[p];
+return`<h1 style="margin:6px 0 10px">Pemberitahuan &amp; Alarm</h1><div class="card row sp"><div><b>Peringatan hidup</b><br><small>Matikan untuk senyapkan semua peringatan</small></div>${sw(S.notif,"X.nf(this.checked)")}</div><div class=card><div class="row sp"><b>Kebenaran notifikasi</b><small>${ps}</small></div>${p=='default'?`<button class="btn full" style="margin-top:8px" onclick="X.perm()">Benarkan notifikasi</button>`:''}<button class="btn full" style="margin-top:8px" onclick="X.testRing()">${I('bell',18)} Uji bunyi &amp; peringatan</button></div>
+<div class=card><h3>Had sebenar (sila baca)</h3><div class=note>Peringatan &amp; alarm <b>hanya dijamin berbunyi semasa app ini terbuka</b> (tab atau PWA aktif/di latar). Tiada pelayan menolak notifikasi kerana data kekal setempat.</div><div class=note>Jika app ditutup, telefon dikunci/penjimat bateri, atau sistem menamatkan app, alarm <b>mungkin tidak berbunyi</b>. Untuk perkara penting, guna butang <b>Kalendar telefon (.ics)</b> pada misi atau app Jam peranti.</div><div class=note>iPhone: pasang ke Home Screen (Kongsi → Tambah ke Skrin Utama), buka dari ikon, kemudian benarkan notifikasi. Perlu iOS 16.4+. Sokongan bergantung pada sistem &amp; pelayar; belum diuji pada peranti sebenar.</div><div class=note>Offline: app boleh dibuka tanpa internet selepas fail dicache, dan peringatan dalam app berjalan tanpa internet.</div></div>`}
+function bunyi(){const a=S.audio;return`<h1 style="margin:6px 0 10px">Bunyi &amp; Muzik</h1><div class=card><div class="row sp"><b>Muzik latar</b>${sw(a.music,"X.aud('music',this.checked)")}</div><small>Mati secara lalai. Hanya bermain selepas anda hidupkan.</small><div class=row style="margin-top:10px">${I('vol',18)}<input type=range min=0 max=1 step=.05 value="${a.vol}" oninput="X.vol(this.value)" aria-label="Kelantangan" style="flex:1"></div></div><div class="card row sp"><b>Kesan bunyi</b>${sw(a.sfx,"X.aud('sfx',this.checked)")}</div><div class="card row sp"><div><b>Senyapkan semua</b><br><small>Mute muzik, kesan bunyi &amp; alarm</small></div>${sw(a.mute,"X.aud('mute',this.checked)")}</div><h3 style="margin:10px 0 8px">Pilih Muzik</h3><div class=trk>${TR.map((t,i)=>`<button class="${a.track==i?'on':''}" onclick="X.track(${i})">${t.e} ${t.n}<br><small>${t.s}</small></button>`).join('')}</div><div class=note>Muzik dijana terus dalam app (audio asal, tiada fail luaran).</div>`}
+function privasi(){return`<h1 style="margin:6px 0 10px">Privasi</h1><div class=card><div class=note>Semua data (misi, kategori, XP, nota, Peti Simpanan) disimpan <b>dalam peranti ini sahaja</b> (IndexedDB). Tiada akaun, tiada login, tiada pelayan data, tiada analitik.</div><div class=note>Peti Simpanan disulitkan dengan AES-256-GCM; kunci diterbitkan daripada master password (PBKDF2) dan tidak disimpan. Jika master password hilang, data Peti <b>tidak boleh dipulihkan</b>. Tiada sistem sulit yang 100% selamat; peranti anda perlu dijaga.</div><div class=note>Tekan &amp; Cakap menggunakan pengecaman suara pelayar anda (mungkin melalui perkhidmatan dalam talian pelayar). App ini tidak merakam atau menghantar suara.</div><div class=note>Memadam data pelayar/app akan memadam data CERDIKITA INGAT. Buat backup secara berkala.</div></div>`}
+function tentang(){return`<div class=ob><img class=lg src="${IMG.logo}" alt="CERDIKITA"><h1>CERDIKITA INGAT</h1><small>Versi 2.0 · Ingat lebih mudah, urusan lebih teratur.</small><div class=note style="margin-top:14px">Planner, peringatan, kalendar, nota suara dan peti simpanan peribadi. Data kekal dalam peranti anda.</div></div>`}
+const PG={utama,planner,kalendar,misi,pencapaian,kategori,tema,tetapan,notif,bunyi,privasi,tentang,data:()=>X.dataPage(),peti:()=>X.petiPage()};
+function onboard(){const k=ob;return`<div class=ob><img class=lg src="${IMG.logo}" alt="CERDIKITA"><h1>CERDIKITA <span style="color:var(--a2)">INGAT</span></h1><small>Ingat lebih mudah, urusan lebih teratur.</small><h2 style="margin-top:18px">Pilih tema anda</h2><div class=th>${Object.keys(T).map(t=>`<button class="${k==t?'on':''}" onclick="X.obPick('${t}')" aria-pressed="${k==t}"><img src="${IMG[t]}" alt=""><div>${T[t].toUpperCase()}</div><small>${TD[t][0]}</small></button>`).join('')}</div><input id=obn maxlength=30 placeholder="Nama anda (pilihan)" aria-label="Nama anda"><button class="go full" style="margin-top:12px" ${k?'':'disabled'} onclick="X.obGo()">Mula Sekarang ${I('next',18)}</button><p class=note>Data disimpan dalam peranti anda sahaja.</p></div>`}
+
+const D=$('#d'),AL=$('#al'),CF=$('#cfm');
+const ask=m=>new Promise(res=>{const c=$('#cfm');c.innerHTML='<h2>Pengesahan</h2><p style="margin:8px 0 14px"></p><div class=row><button class="btn g" id=cfn>Batal</button><button class="go g" id=cfy>Ya, teruskan</button></div>';c.querySelector('p').textContent=m;let d=0;const f=v=>{if(d)return;d=1;if(c.open)c.close();res(v)};$('#cfn').onclick=()=>f(false);$('#cfy').onclick=()=>f(true);c.onclose=()=>f(false);c.showModal()});
+
+const V={meta:undefined,key:null,items:[],q:'',open:'',show:'',t:0};
+const dl=(n,txt,m='application/json')=>{if(window.claude){const d=window.__dls;if(!d)return X.toast('Muat turun tidak tersedia dalam paparan ini');d.save({filename:n,data:new Blob([txt],{type:m})}).catch(e=>{if(!e||e.code!='declined')X.toast('Muat turun gagal')});return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:m+';charset=utf-8'}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)};
+const cs=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const csv=(h,rows)=>'\ufeff'+[h,...rows].map(r=>r.map(cs).join(',')).join('\r\n');
+const fdt=ts=>ts?new Date(ts).toLocaleString('ms-MY',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'Belum pernah';
+function render(){const r=document.documentElement;r.dataset.t=S.theme||ob||'l';r.classList.toggle('rm',!!S.rm);$('#app').classList.toggle('onb',!S.theme);
+if(!S.theme){$('#m').innerHTML=onboard();return}
+if(!PG[tab])tab='utama';const sub=SUB[tab],mt=sub?'tetapan':tab,mb=`<button class=ib onclick="X.mute()" aria-label="${S.audio.mute?'Hidupkan bunyi':'Senyapkan bunyi'}">${I(S.audio.mute?'mute':'vol')}</button>`;
+$('#top').innerHTML=sub?`<button class=ib onclick="X.go('tetapan')" aria-label="Kembali">${I('back')}</button><div class=brand><b>${SUB[tab]}</b></div>${mb}`:`<button class="ib hbg" onclick="X.side(1)" aria-label="Buka menu">${I('menu')}</button><div class=brand><img src="${IMG.logo}" alt=""><b>CERDIKITA <span>INGAT</span></b></div>${mb}<button class=ib onclick="X.form()" aria-label="Tambah misi">${I('plus')}</button>`;
+$('#side').innerHTML=`<div class=sb-h><img src="${IMG.logo}" alt=""><b>CERDIKITA<br><span>INGAT</span></b><button class="ib hbg" style="margin-left:auto" onclick="X.side(0)" aria-label="Tutup menu">${I('x')}</button></div>`+MENU.map(([k,l,i])=>`<button class="mn ${k==mt?'on':''}" onclick="X.go('${k}')">${I(i)}${l}</button>`).join('');
+$('#n').innerHTML=BN.map(([k,l,i])=>`<button class="${k==mt?'on':''}" onclick="X.go('${k}')" aria-label="${l}">${I(i,22)}${l}</button>`).join('');
+const y=scrollY,same=lastTab==tab;$('#m').innerHTML=PG[tab]();lastTab=tab;if(same)scrollTo(0,y);sideInert()}
+const sideInert=()=>{$('#side').inert=innerWidth<900&&!$('#side').classList.contains('open')};
+addEventListener('resize',sideInert);
+function award(n,t){S.xp+=n;S.log.unshift({ts:Date.now(),t:t.slice(0,80),xp:n});S.log.length=Math.min(S.log.length,300)}
+function badges(){const n=[];BD.forEach(b=>{if(!S.badges[b[0]]&&b[4](S)){S.badges[b[0]]=Date.now();n.push(b)}});return n}
+function confetti(){if(RM())return;const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cl=['#facc15','#f472b6','#38bdf8','#34d399','#a78bfa'],p=Array.from({length:70},()=>({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*11,vy:-Math.random()*10-3,r:Math.random()*6+3,c:cl[Math.random()*5|0],a:1}));let f=0;(function s(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.35;q.a-=.012;x.globalAlpha=Math.max(q.a,0);x.fillStyle=q.c;x.fillRect(q.x,q.y,q.r,q.r*1.6)});if(++f<90)requestAnimationFrame(s);else x.clearRect(0,0,c.width,c.height)})()}
+const MSG=['Hebat! Satu langkah lagi ke depan.','Bagus! Teruskan momentum anda.','Syabas, misi selesai!','Anda semakin konsisten.','Setiap langkah kecil membawa kejayaan.'];
+const ics=t=>{const z=s=>s.replace(/[-:]/g,''),e=s=>String(s).replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n'),st=t.time?`DTSTART:${z(t.date)}T${z(t.time)}00`:`DTSTART;VALUE=DATE:${z(t.date)}`;return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CERDIKITA INGAT//MS','BEGIN:VEVENT','UID:'+t.id+'@ingat','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),st,'SUMMARY:'+e(t.title),'DESCRIPTION:'+e(t.note||''),...(t.time?['BEGIN:VALARM','TRIGGER:-PT0M','ACTION:DISPLAY','DESCRIPTION:'+e(t.title),'END:VALARM']:[]),'END:VEVENT','END:VCALENDAR'].join('\r\n')};
+/* reminder */
+function ring(t){const test=!t.id;AL.innerHTML=`<div class=ring>${I('bell',40)}</div><h2>${t.snd=='alarm'?'Alarm':'Peringatan'}</h2><p style="font-size:19px;font-weight:700">${E(t.title)}</p><small>${E(t.time||'')}</small><div class=col>${test?'':`<button class=go onclick="X.ringDone('${t.id}')">Tandakan selesai</button><button class=btn onclick="X.ringSnooze('${t.id}')">Tunda 5 minit</button>`}<button class="${test?'go':'btn'}" onclick="AL.close()">Tutup</button></div>`;if(!AL.open)AL.showModal();if(t.snd=='alarm')alarmOn();else sfx('reminder',1);sysNote(t)}
+function sysNote(t){if(!('Notification'in window)||Notification.permission!='granted'||!document.hidden)return;const o={body:t.title+(t.time?' · '+t.time:''),icon:'icon192.png',tag:'ingat-'+(t.id||'uji'),requireInteraction:t.snd=='alarm'};try{navigator.serviceWorker?.ready.then(r=>r.showNotification('CERDIKITA INGAT',o)).catch(()=>new Notification('CERDIKITA INGAT',o))}catch(e){}}
+function check(){if(!S.notif||AL.open)return;const now=Date.now();for(const t of S.tasks){if(!t.rem||t.done||(!t.time&&!t.snooze))continue;const at=t.snooze||new Date(t.date+'T'+t.time).getTime();if(at<=now&&now-at<432e5&&t.fired!=at){t.fired=at;save();ring(t);return}}}
+AL.addEventListener('close',alarmOff);
+for(const d of[D,AL,CF])d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});
+D.addEventListener('close',()=>{X.vstop();D.innerHTML=''});
+/* vault crypto */
+const te=new TextEncoder(),tdc=new TextDecoder();
+const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)},ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function kdf(pw,salt,it){const k=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(key,o,aad){const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode(aad)},key,te.encode(JSON.stringify(o))))}}
+async function unseal(key,r,aad){return JSON.parse(tdc.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(r.iv),additionalData:te.encode(aad)},key,ub64(r.ct))))}
+const vok=()=>!!(window.crypto&&crypto.subtle&&window.isSecureContext);
+function vbump(){if(!V.key)return;clearTimeout(V.t);V.t=setTimeout(()=>X.vLock(1),12e4)}
+['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,vbump,{passive:true,capture:true}));
+addEventListener('pagehide',()=>X.vLock(0));
+const vv=s=>typeof s=='string'&&s.length<2e5&&/^[A-Za-z0-9+/=]+$/.test(s);
+function parseCSV(t){t=t.replace(/^\ufeff/,'');const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);c='';if(r.length>1||r[0]!=='')rows.push(r);r=[]}else c+=ch}if(c!==''||r.length){r.push(c);rows.push(r)}return rows}
+/* ===== X: handlers ===== */
+const X={view:render,
+toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(X._t);X._t=setTimeout(()=>t.classList.remove('on'),2600)},
+side(o){$('#side').classList.toggle('open',!!o);$('#ov').classList.toggle('open',!!o);sideInert();if(o)sfx('menu')},
+go(t){tab=PG[t]?t:'utama';X.side(0);lastTab='';render();scrollTo(0,0);sfx('click')},
+cheer(){sfx('xp');X.toast(MSG[Math.random()*MSG.length|0])},
+mute(){S.audio.mute=S.audio.mute?0:1;save();ac();musicApply();render();X.toast(S.audio.mute?'Semua bunyi disenyapkan':'Bunyi dihidupkan')},
+aud(k,v){S.audio[k]=v?1:0;save();if(k=='music'||k=='mute')ac();musicApply();if(A.ctx)A.m.gain.value=S.audio.mute?0:S.audio.vol;if(k=='mute')render();if(v&&k=='sfx')sfx('click')},
+vol(v){S.audio.vol=+v;if(A.ctx)A.m.gain.value=S.audio.mute?0:S.audio.vol;clearTimeout(X._v);X._v=setTimeout(save,400)},
+track(i){S.audio.track=i;save();ac();if(S.audio.music)musicApply();render();sfx('click')},
+rm(v){S.rm=v?1:0;save();render()},name(v){S.name=v.trim().slice(0,30);save();X.toast('Nama disimpan')},
+nf(v){S.notif=v?1:0;save()},
+async perm(){try{await Notification.requestPermission()}catch(e){}render()},
+testRing(){ring({id:'',title:'Ujian peringatan CERDIKITA INGAT',time:'',snd:'rem'})},
+obPick(k){ob=k;sfx('click');render()},
+obGo(){if(!ob)return;S.theme=ob;S.name=($('#obn')?.value||'').trim().slice(0,30);try{localStorage.setItem('ingat-theme',S.theme)}catch(e){}save();sfx('save');render()},
+setT(k){S.theme=k;try{localStorage.setItem('ingat-theme',k)}catch(e){}save();sfx('save');render()},
+pd(n){pd=addD(pd,n);render()},cm(n){const[y,m]=cmo.split('-').map(Number),d=new Date(y,m-1+n,1);cmo=iso(d).slice(0,7);render()},
+focus(i,v){const f=S.focus[pd]||['','',''];f[i]=v.slice(0,100);S.focus[pd]=f;save()},note(v){S.notes[pd]=v.slice(0,5000);save();X.toast('Nota disimpan')},
+form(id,p={}){const t=id?S.tasks.find(x=>x.id==id):null,v=t||{title:p.title||'',note:'',date:tab=='planner'?pd:tab=='kalendar'?sel:iso(),time:'',cat:S.cats[0].id,pri:'Biasa',rep:'',rem:false,snd:'rem'};
+D.innerHTML=`<form onsubmit="X.fsave(event,'${t?t.id:''}')"><h2>${t?'Edit Misi':'Tambah Misi'}</h2><label class=f for=ft>Nama misi</label><input id=ft name=title required maxlength=200 value="${E(v.title)}" placeholder="Apa yang perlu dibuat?"><label class=f for=fn>Penerangan</label><textarea id=fn name=note maxlength=2000>${E(v.note)}</textarea><div class=row><div class=g><label class=f for=fd>Tarikh</label><input id=fd type=date name=date required value="${v.date}"></div><div class=g><label class=f for=fm>Masa</label><input id=fm type=time name=time value="${v.time}"></div></div><label class=f>Keutamaan</label><div class=opts>${Object.keys(P).map(k=>rad('pri',k,`${k} +${P[k]}`,v.pri==k)).join('')}</div><label class=f>Kategori</label><div class=opts>${S.cats.map(c=>rad('cat',c.id,E(c.i+' '+c.n),v.cat==c.id)).join('')}</div><label class=f>Ulang</label><div class=opts>${[['','Tiada'],['d','Harian'],['w','Mingguan'],['m','Bulanan']].map(([k,l])=>rad('rep',k,l,v.rep==k)).join('')}</div><div class="row sp" style="margin-top:12px"><b>Peringatan</b>${sw(v.rem,'').replace('<input','<input name=rem')}</div><div class=opts style="margin-top:6px">${rad('snd','rem','🔔 Peringatan',v.snd!='alarm')}${rad('snd','alarm','⏰ Alarm',v.snd=='alarm')}</div><small>Berbunyi semasa app terbuka. Lihat Tetapan → Pemberitahuan untuk had.</small><div class="row" style="margin-top:14px"><button type=button class="btn g" onclick="D.close()">Batal</button><button class="go g" type=submit>Simpan</button></div>${t?`<div class="row" style="margin-top:8px"><button type=button class="btn g" onclick="X.ics('${t.id}')">${I('cal',16)} Kalendar telefon</button><button type=button class="btn g danger" onclick="X.del('${t.id}')">${I('trash',16)} Padam</button></div>`:''}</form>`;D.showModal()},
+fsave(e,id){e.preventDefault();const f=new FormData(e.target),title=(f.get('title')||'').trim(),rem=f.get('rem')=='on',time=f.get('time')||'';if(!title)return X.toast('Nama misi diperlukan');if(rem&&!time)return X.toast('Tetapkan masa untuk peringatan');
+const o={title,note:(f.get('note')||'').slice(0,2000),date:f.get('date'),time,cat:f.get('cat'),pri:P[f.get('pri')]?f.get('pri'):'Biasa',rep:f.get('rep')||'',rem,snd:f.get('snd')=='alarm'?'alarm':'rem'};o.day=+o.date.slice(8);
+if(id){const t=S.tasks.find(x=>x.id==id);if(t){if(t.date!=o.date||t.time!=o.time){t.fired=0;t.snooze=0}Object.assign(t,o)}}else S.tasks.push({id:uid(),done:false,xp:0,next:0,fired:0,snooze:0,doneAt:0,...o});
+if(rem&&S.notif&&'Notification'in window&&Notification.permission=='default')try{Notification.requestPermission()}catch(e){}
+const nb=badges();save();D.close();sfx(nb.length?'badge':id?'save':'add');if(nb.length)X.toast('🏅 Lencana baharu: '+nb.map(b=>b[2]).join(', '));render()},
+async del(id){if(!await ask('Padam misi ini?'))return;S.tasks=S.tasks.filter(t=>t.id!=id);save();D.close();render();X.toast('Misi dipadam')},
+ics(id){const t=S.tasks.find(x=>x.id==id);if(t)dl('misi-'+t.id+'.ics',ics(t),'text/calendar')},
+toggle(id){const t=S.tasks.find(x=>x.id==id);if(!t)return;t.done=!t.done;let lv=false,nb=[];
+if(t.done){t.doneAt=Date.now();t.snooze=0;const d=iso(),b0=tahap(S.xp);S.days[d]=1;if(!t.xp){t.xp=1;award(P[t.pri]||10,'Misi: '+t.title)}
+const a=S.tasks.filter(x=>x.date==d);if(a.length&&a.every(x=>x.done)&&!S.bonus[d]){S.bonus[d]=1;award(20,'Bonus: semua misi hari ini selesai')}
+if(t.rep&&!t.next){t.next=1;const n={...t,id:uid(),done:false,xp:0,next:0,fired:0,snooze:0,doneAt:0},dd=dt(t.date);if(t.rep=='d')dd.setDate(dd.getDate()+1);else if(t.rep=='w')dd.setDate(dd.getDate()+7);else{const w=t.day||dd.getDate();dd.setDate(1);dd.setMonth(dd.getMonth()+1);dd.setDate(Math.min(w,new Date(dd.getFullYear(),dd.getMonth()+1,0).getDate()))}n.date=iso(dd);S.tasks.push(n)}
+nb=badges();lv=tahap(S.xp)>b0;confetti();sfx(lv?'level':nb.length?'badge':'done');X.toast(nb.length?'🏅 Lencana baharu: '+nb.map(b=>b[2]).join(', '):MSG[Math.random()*MSG.length|0])}else sfx('click');
+save();render();if(lv)X.levelUp()},
+levelUp(){const t=tahap(S.xp);$('#lv').innerHTML=`<div role=alertdialog aria-label="Naik tahap"><img src="${mc()}" alt=""><h1>Naik Tahap!</h1><p>Tahap ${t} · ${lvName(t)}</p><button class="go" style="margin-top:12px" onclick="$('#lv').classList.remove('on')">Teruskan</button></div>`;$('#lv').classList.add('on');confetti()},
+ringDone(id){AL.close();const t=S.tasks.find(x=>x.id==id);if(t&&!t.done)X.toggle(id)},
+ringSnooze(id){const t=S.tasks.find(x=>x.id==id);if(t){t.snooze=Date.now()+3e5;save()}AL.close();X.toast('Ditunda 5 minit')},
+/* kategori */
+catForm(id){const c=id?S.cats.find(x=>x.id==id):{n:'',i:'⭐',c:'#14b8a6'},EM=['💼','🏪','👨‍👩‍👧','🙂','👛','💚','📚','⭐','🏠','🎯','🛒','✈️','🎨','⚽','🕌','🐾'],CL=['#2563eb','#14b8a6','#22c55e','#eab308','#f59e0b','#ef4444','#ec4899','#a855f7','#64748b'];
+D.innerHTML=`<form onsubmit="X.catSave(event,'${id||''}')"><h2>${id?'Ubah':'Tambah'} Kategori</h2><label class=f for=cn>Nama</label><input id=cn name=n required maxlength=30 value="${E(c.n)}"><label class=f>Ikon</label><div class=opts>${EM.map(e=>rad('i',e,e,c.i==e)).join('')}</div><label class=f>Warna</label><div class=opts>${CL.map(k=>rad('c',k,`<b style="color:${k}">●●</b>`,c.c==k)).join('')}</div><div class=row style="margin-top:14px"><button type=button class="btn g" onclick="D.close()">Batal</button><button class="go g">Simpan</button></div></form>`;D.showModal()},
+catSave(e,id){e.preventDefault();const f=new FormData(e.target),n=(f.get('n')||'').trim();if(!n)return;if(S.cats.some(c=>c.id!=id&&c.n.toLowerCase()==n.toLowerCase()))return X.toast('Nama kategori sudah wujud');const o={n,i:f.get('i')||'⭐',c:f.get('c')||'#64748b'};if(id)Object.assign(S.cats.find(c=>c.id==id),o);else S.cats.push({id:uid(),...o});save();D.close();sfx('save');render()},
+catMove(id,n){const i=S.cats.findIndex(c=>c.id==id),j=i+n;if(j<0||j>=S.cats.length)return;[S.cats[i],S.cats[j]]=[S.cats[j],S.cats[i]];save();render()},
+catDel(id){if(S.cats.length<2)return X.toast('Mesti ada sekurang-kurangnya satu kategori');const c=S.cats.find(x=>x.id==id),n=S.tasks.filter(t=>t.cat==id).length,o=S.cats.filter(x=>x.id!=id);
+D.innerHTML=`<form onsubmit="X.catDo(event,'${id}')"><h2>Padam "${E(c.n)}"?</h2>${n?`<p>${n} misi dalam kategori ini <b>tidak akan dipadam</b>. Pilih kategori pengganti:</p><select name=to>${o.map(x=>`<option value="${E(x.id)}">${E(x.i+' '+x.n)}</option>`).join('')}</select>`:'<p>Tiada misi dalam kategori ini.</p>'}<div class=row style="margin-top:14px"><button type=button class="btn g" onclick="D.close()">Batal</button><button class="go g">Padam</button></div></form>`;D.showModal()},
+catDo(e,id){e.preventDefault();const to=new FormData(e.target).get('to')||S.cats.find(c=>c.id!=id).id;S.tasks.forEach(t=>{if(t.cat==id)t.cat=to});S.cats=S.cats.filter(c=>c.id!=id);save();D.close();render()},
+/* suara */
+voice(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;D.innerHTML=`<h2>Tekan &amp; Cakap</h2><div style="text-align:center">${R||X.dict?`<button class=mic id=mic onclick="X.mic()" aria-label="Mula/henti rakam">${I('mic',48)}</button><small id=vs>Tekan untuk bercakap</small>`:'<div class=note>Pelayar ini tidak menyokong pengecaman suara. Sila taip di bawah.</div>'}</div><label class=f for=vt>Teks (boleh disunting)</label><textarea id=vt rows=3 maxlength=500 placeholder="Contoh: Beli barang dapur esok"></textarea><div class=note>Suara diproses oleh pelayar anda. App ini tidak merakam atau menghantar suara.</div><div class=col><button class=go onclick="X.vTask()">Simpan sebagai Misi</button><button class=btn onclick="X.vNote()">Simpan sebagai Nota</button><button class=btn onclick="D.close()">Batal</button></div>`;D.showModal()},
+async mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,dc=X.dict;if(!R&&!dc)return;const st=m=>{const e=$('#vs');if(e)e.textContent=m},tx=$('#vt');
+if(dc){if(X.dOn){dc.stop().catch(()=>{});return}let base=tx.value?tx.value.trim()+' ':'';dc.onPartial(({text})=>{tx.value=base+text});dc.onFinal(({text})=>{base+=text+' ';tx.value=base});dc.onState(({state})=>{X.dOn=state=='listening'||state=='starting';$('#mic')?.classList.toggle('rec',X.dOn);st(X.dOn?'Mendengar... tekan untuk henti':'Tekan untuk bercakap')});try{await dc.start()}catch(e){st('Mikrofon tidak tersedia. Sila taip manual.')}return}
+if(X.vr){X.vr.stop();return}if(!localStorage.getItem('ingat-voice')){if(!await ask('Pengecaman suara dilakukan oleh pelayar anda dan mungkin menggunakan perkhidmatan dalam talian. App ini tidak menyimpan atau menghantar rakaman. Teruskan?'))return;try{localStorage.setItem('ingat-voice','1')}catch(e){}}
+const r=new R();X.vr=r;r.lang='ms-MY';r.interimResults=true;r.onstart=()=>{$('#mic')?.classList.add('rec');st('Mendengar... tekan untuk henti')};r.onresult=e=>{let s='';for(const x of e.results)s+=x[0].transcript;tx.value=s};r.onerror=e=>st(e.error=='not-allowed'?'Kebenaran mikrofon ditolak. Sila taip manual.':'Tidak dapat mengecam ('+e.error+'). Sila taip manual.');r.onend=()=>{X.vr=null;$('#mic')?.classList.remove('rec')};try{r.start()}catch(e){X.vr=null;st('Gagal memulakan mikrofon')}},
+vstop(){try{X.vr&&X.vr.stop()}catch(e){}X.vr=null;try{X.dOn&&X.dict&&X.dict.stop().catch(()=>{})}catch(e){}},
+vTask(){const v=($('#vt').value||'').trim();if(!v)return X.toast('Tiada teks');D.close();setTimeout(()=>X.form('',{title:v.slice(0,200)}),50)},
+vNote(){const v=($('#vt').value||'').trim();if(!v)return X.toast('Tiada teks');const d=iso();S.notes[d]=((S.notes[d]||'')+(S.notes[d]?'\n':'')+v).slice(0,5000);save();D.close();sfx('save');X.toast('Disimpan dalam nota hari ini')},
+/* data */
+dataPage(){return`<h1 style="margin:6px 0 10px">Backup &amp; Eksport</h1><div class=card><div class="row sp"><small>Disimpan terakhir</small><b>${fdt(S.saved)}</b></div><div class="row sp"><small>Backup terakhir</small><b>${fdt(S.lastBackup)}</b></div><div class=note>Data kekal dalam peranti ini sahaja. Buat backup JSON secara berkala.</div></div>
+<div class=card><h3>Backup lengkap (JSON)</h3><div class=col style="margin-top:6px"><button class=go onclick="X.exp('json')">${I('dl',18)} Backup JSON</button><label class="btn" style="cursor:pointer">${I('ul',18)} Import / Pulihkan JSON<input type=file accept=".json,application/json" hidden onchange="X.imp(this)"></label></div></div>
+<div class=card><h3>Eksport CSV (UTF-8)</h3><div class=col style="margin-top:6px"><button class=btn onclick="X.exp('t')">Misi</button><button class=btn onclick="X.exp('c')">Kategori</button><button class=btn onclick="X.exp('x')">XP &amp; Pencapaian</button><label class=btn style="cursor:pointer">${I('ul',18)} Import Misi (CSV)<input type=file accept=".csv,text/csv" hidden onchange="X.impCsv(this)"></label></div><small>Kata laluan Peti tidak pernah dieksport sebagai CSV.</small></div>
+<div class=card><h3>Peti Simpanan (terenkripsi)</h3><div class=col style="margin-top:6px"><button class=btn onclick="X.vBackup()">${I('dl',18)} Backup Peti (fail terenkripsi)</button><label class="btn" style="cursor:pointer">${I('ul',18)} Pulihkan Peti<input type=file accept=".json,application/json" hidden onchange="X.vRestore(this)"></label></div></div>
+<button class="btn full danger" onclick="X.wipe()">${I('trash',18)} Padam semua data</button>`},
+exp(k){const nm=c=>catOf(c).n;if(k=='json'){S.lastBackup=Date.now();const nb=badges();save();dl('cerdikita-ingat-backup-'+iso()+'.json',JSON.stringify({app:'ingat',v:2,exported:new Date().toISOString(),data:S},null,1));render();if(nb.length)X.toast('🏅 Lencana: '+nb[0][2])}
+else if(k=='t')dl('ingat-misi.csv',csv(['id','tajuk','penerangan','kategori','tarikh','masa','keutamaan','status','ulang','peringatan','bunyi'],S.tasks.map(t=>[t.id,t.title,t.note,nm(t.cat),t.date,t.time,t.pri,t.done?'Selesai':'Belum selesai',{d:'Harian',w:'Mingguan',m:'Bulanan'}[t.rep]||'Tiada',t.rem?'Ya':'Tidak',t.snd=='alarm'?'Alarm':'Peringatan'])),'text/csv');
+else if(k=='c')dl('ingat-kategori.csv',csv(['nama','ikon','warna','bilangan_misi'],S.cats.map(c=>[c.n,c.i,c.c,S.tasks.filter(t=>t.cat==c.id).length])),'text/csv');
+else dl('ingat-xp-pencapaian.csv',csv(['jenis','tarikh','keterangan','xp'],[['ringkasan','',`Tahap ${tahap(S.xp)} (${lvName(tahap(S.xp))}), streak ${stk(S)} hari`,S.xp],...S.log.map(l=>['ganjaran',new Date(l.ts).toISOString(),l.t,l.xp]),...BD.filter(b=>S.badges[b[0]]).map(b=>['lencana',new Date(S.badges[b[0]]).toISOString(),b[2],''])]),'text/csv')},
+imp(el){const f=el.files[0];el.value='';if(!f)return;if(f.size>2e7)return X.toast('Fail terlalu besar');const r=new FileReader();r.onload=async()=>{try{let o=JSON.parse(r.result);if(o&&o.app=='ingat'&&o.data)o=o.data;if(!o||!Array.isArray(o.tasks))throw 0;const n=norm(o);if(!await ask(`Ganti SEMUA data semasa dengan backup ini (${n.tasks.length} misi, ${n.xp} XP)?`))return;if(!n.theme)n.theme=S.theme;S=n;save();try{localStorage.setItem('ingat-theme',S.theme)}catch(e){}tab='utama';render();X.toast('Data dipulihkan')}catch(e){X.toast('Fail backup tidak sah')}};r.readAsText(f)},
+wipe(){D.innerHTML=`<h2 class=danger>Padam semua data</h2><p>Semua misi, kategori, XP, nota dan Peti Simpanan akan dipadam <b>kekal</b> daripada peranti ini. Taip <b>PADAM</b> untuk mengesahkan.</p><input id=wp autocomplete=off aria-label="Taip PADAM"><div class=row style="margin-top:14px"><button class="btn g" onclick="D.close()">Batal</button><button class="go g" style="background:var(--bad)" onclick="X.wipeGo()">Padam</button></div>`;D.showModal()},
+async wipeGo(){if($('#wp').value.trim()!='PADAM')return X.toast('Taip PADAM dahulu');try{await idb('s','readwrite',o=>o.clear());await idb('v','readwrite',o=>o.clear())}catch(e){}try{localStorage.clear()}catch(e){}location.reload()},
+/* peti */
+petiPage(){const h=`<h1 style="margin:6px 0 10px">Peti Simpanan Saya</h1>`;if(!vok())return h+`<div class=card><div class=note>Peti memerlukan Web Crypto dan sambungan selamat (HTTPS atau localhost). Pelayar/konteks ini tidak menyokongnya.</div></div>`;
+if(V.meta===undefined)return h+'<div class=card>Memuatkan...</div>';
+if(!V.meta)return h+`<div class="card lock-c"><div style="color:var(--a2)">${I('lock',56)}</div><h2>Cipta Peti</h2><small>Simpan ID, kata laluan &amp; nota secara peribadi, disulitkan dalam peranti.</small><form onsubmit="X.vCreate(event)"><input id=vp1 type=password autocomplete=new-password minlength=8 required placeholder="Master password (min. 8 aksara)" style="margin-top:12px" aria-label="Master password"><input id=vp2 type=password autocomplete=new-password minlength=8 required placeholder="Ulang master password" style="margin-top:8px" aria-label="Ulang master password"><div class=note>Master password tidak disimpan. Jika hilang, data Peti <b>tidak boleh dipulihkan</b>.</div><button class="go full" id=vgo>Cipta Peti</button></form></div>`;
+if(!V.key)return h+`<div class="card lock-c"><div style="color:var(--a2)">${I('lock',56)}</div><h2>Peti dikunci</h2><form onsubmit="X.vUnlock(event)"><input id=vp1 type=password autocomplete=current-password required placeholder="Master password" style="margin-top:12px" aria-label="Master password"><button class="go full" style="margin-top:10px" id=vgo>Buka Peti</button></form></div>`+X.vTools(1);
+const q=V.q.toLowerCase(),L=V.items.filter(i=>!q||[i.app,i.uid,i.user,i.email,i.url,i.note].join(' ').toLowerCase().includes(q));
+return h+`<div class="row" style="margin-bottom:10px"><input type=search placeholder="Cari dalam peti..." value="${E(V.q)}" onchange="V.q=this.value;render()" aria-label="Cari dalam peti"><button class="btn" onclick="X.vLock(0)">${I('lock',18)} Kunci</button></div><button class="go full" onclick="X.vForm()">${I('plus',18)} Tambah Item</button><div style="height:10px"></div>${L.length?L.map(i=>{const o=V.open==i.id,sh=V.show==i.id,r=(l,v,c)=>v?`<div class="row sp" style="padding:4px 0"><small>${l}</small><span style="word-break:break-all;text-align:right">${v}</span></div>`:'';return`<div class=card><div class="row sp" onclick="V.open=V.open=='${i.id}'?'':'${i.id}';V.show='';render()" style="cursor:pointer"><div class=g><b>${E(i.app)}</b><br><small>${E(i.user||i.email||i.uid||'')}</small></div>${I(o?'up':'down',18)}</div>${o?`<div style="margin-top:8px">${r('ID',E(i.uid))}${r('Username',E(i.user))}${r('Emel',E(i.email))}${i.pass?r('Kata laluan',`<span>${sh?E(i.pass):'••••••••••'}</span>`):''}${r('URL',/^https?:\/\//i.test(i.url)?`<a href="${E(i.url)}" target=_blank rel="noopener noreferrer" style="color:var(--a2)">${E(i.url)}</a>`:E(i.url))}${r('Nota',E(i.note).replace(/\n/g,'<br>'))}<div class="row wrap" style="margin-top:8px">${i.pass?`<button class="btn sm" onclick="V.show=V.show=='${i.id}'?'':'${i.id}';render()">${I(sh?'eyeo':'eye',15)} ${sh?'Sorok':'Lihat'}</button><button class="btn sm" onclick="X.vCopy('${i.id}')">${I('copy',15)} Salin</button>`:''}<button class="btn sm" onclick="X.vForm('${i.id}')">${I('edit',15)} Ubah</button><button class="btn sm danger" onclick="X.vDel('${i.id}')">${I('trash',15)}</button></div></div>`:''}</div>`}).join(''):'<div class=card><small>Peti kosong atau tiada padanan.</small></div>'}<small>Auto-kunci selepas 2 minit tidak aktif.</small>`+X.vTools(0)},
+vTools(l){return`<div class=card style="margin-top:12px"><div class=col style="margin:0">${l?'':`<button class="btn" onclick="X.vChangeForm()">${I('lock',18)} Tukar master password</button>`}<button class="btn" onclick="X.vBackup()">${I('dl',18)} Backup Peti (terenkripsi)</button><label class=btn style="cursor:pointer">${I('ul',18)} Pulihkan Peti<input type=file accept=".json,application/json" hidden onchange="X.vRestore(this)"></label><button class="btn danger" onclick="X.vReset()">${I('trash',18)} Padam Peti</button></div></div>`},
+async vCreate(e){e.preventDefault();const a=$('#vp1').value,b=$('#vp2').value;if(a.length<8)return X.toast('Minimum 8 aksara');if(a!==b)return X.toast('Kata laluan tidak sama');$('#vgo').disabled=true;$('#vgo').textContent='Memproses...';try{const salt=crypto.getRandomValues(new Uint8Array(16)),it=600000,key=await kdf(a,salt,it),meta={salt:b64(salt),iter:it,chk:await seal(key,{ok:'INGAT'},'meta')};await idb('v','readwrite',o=>o.put(meta,'meta'));V.meta=meta;V.key=key;V.items=[];vbump();sfx('save')}catch(x){X.toast('Gagal mencipta peti')}render()},
+async vUnlock(e){e.preventDefault();const pw=$('#vp1').value;$('#vgo').disabled=true;$('#vgo').textContent='Memproses...';try{const key=await kdf(pw,ub64(V.meta.salt),V.meta.iter);await unseal(key,V.meta.chk,'meta');const rows=await idb('v','readonly',o=>o.getAll(IDBKeyRange.bound('i:','i:\uffff')));const it=[];let bad=0;for(const r of rows){try{it.push(await unseal(key,r,r.id))}catch(x){bad++}}it.sort((a,b)=>a.app.localeCompare(b.app));V.key=key;V.items=it;V.q='';vbump();sfx('save');if(bad)X.toast(bad+' item gagal dinyahsulit')}catch(x){X.toast('Master password salah');$('#vgo')&&($('#vgo').disabled=false,$('#vgo').textContent='Buka Peti');return}render()},
+vLock(msg){if(!V.key)return;V.key=null;V.items=[];V.open='';V.show='';clearTimeout(V.t);if(D.open&&D.dataset.v){D.close()}if(msg)X.toast('Peti dikunci (tidak aktif)');if(tab=='peti')render()},
+vForm(id){const i=id?V.items.find(x=>x.id==id):{app:'',uid:'',user:'',email:'',pass:'',url:'',note:''},f=(l,n,v,t='text')=>`<label class=f>${l}<input name=${n} type=${t} maxlength=300 value="${E(v)}" autocomplete=off></label>`;D.dataset.v=1;D.innerHTML=`<form onsubmit="X.vSave(event,'${id||''}')"><h2>${id?'Ubah':'Tambah'} Item</h2><label class=f>Nama aplikasi<input name=app required maxlength=100 value="${E(i.app)}"></label>${f('ID pengguna','uid',i.uid)}${f('Username','user',i.user)}${f('Emel','email',i.email,'email')}<label class=f>Kata laluan<div class=row><input name=pass id=vpw type=password maxlength=300 value="${E(i.pass)}" autocomplete=new-password><button type=button class="btn sm" onclick="X.vGen()">Jana</button><button type=button class="btn sm" onclick="const p=$('#vpw');p.type=p.type=='password'?'text':'password'" aria-label="Tunjuk/sorok">${I('eye',16)}</button></div></label>${f('URL','url',i.url,'url')}<label class=f>Nota<textarea name=note maxlength=2000>${E(i.note)}</textarea></label><div class=row style="margin-top:14px"><button type=button class="btn g" onclick="D.close()">Batal</button><button class="go g">Simpan</button></div></form>`;D.showModal()},
+vGen(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*',u=crypto.getRandomValues(new Uint32Array(16));const p=$('#vpw');p.value=[...u].map(x=>c[x%c.length]).join('');p.type='text'},
+async vSave(e,id){e.preventDefault();if(!V.key)return;const f=new FormData(e.target),g=k=>(f.get(k)||'').toString().trim(),i={id:id||uid(),app:g('app'),uid:g('uid'),user:g('user'),email:g('email'),pass:(f.get('pass')||'').toString(),url:g('url'),note:g('note'),ts:Date.now()};if(!i.app)return;try{const r=await seal(V.key,i,i.id);await idb('v','readwrite',o=>o.put({id:i.id,...r},'i:'+i.id))}catch(x){return X.toast('Gagal menyimpan item')}const k=V.items.findIndex(x=>x.id==i.id);if(k>=0)V.items[k]=i;else V.items.push(i);V.items.sort((a,b)=>a.app.localeCompare(b.app));S.vaultUsed=1;const nb=badges();save();delete D.dataset.v;D.close();sfx(nb.length?'badge':'save');if(nb.length)X.toast('🏅 Lencana baharu: '+nb[0][2]);render()},
+async vDel(id){if(!await ask('Padam item ini daripada peti?'))return;await idb('v','readwrite',o=>o.delete('i:'+id));V.items=V.items.filter(x=>x.id!=id);V.open='';render()},
+async vCopy(id){const i=V.items.find(x=>x.id==id);try{await navigator.clipboard.writeText(i.pass);X.toast('Disalin. Padam dari papan keratan selepas guna.')}catch(e){X.toast('Salin gagal; guna butang Lihat')}},
+async vBackup(){try{const meta=await idb('v','readonly',o=>o.get('meta'));if(!meta)return X.toast('Peti belum dicipta');const items=await idb('v','readonly',o=>o.getAll(IDBKeyRange.bound('i:','i:\uffff')));dl('cerdikita-ingat-peti-'+iso()+'.json',JSON.stringify({app:'ingat-peti',v:1,exported:new Date().toISOString(),meta,items}));S.lastBackup=Date.now();save();X.toast('Backup terenkripsi disimpan')}catch(e){X.toast('Backup gagal')}},
+vRestore(el){const f=el.files[0];el.value='';if(!f)return;const r=new FileReader();r.onload=async()=>{try{const o=JSON.parse(r.result),m=o.meta;if(o.app!='ingat-peti'||!m||!vv(m.salt)||!Number.isInteger(m.iter)||m.iter<1e5||m.iter>5e6||!m.chk||!vv(m.chk.iv)||!vv(m.chk.ct)||!Array.isArray(o.items)||o.items.length>5000)throw 0;const its=o.items.map(i=>{if(!i||clean(i.id)!=i.id||!i.id||!vv(i.iv)||!vv(i.ct))throw 0;return{id:i.id,iv:i.iv,ct:i.ct}});if(!await ask('Ganti Peti semasa dengan backup ini? Anda perlu master password backup tersebut.'))return;await idb('v','readwrite',s=>s.clear());await idb('v','readwrite',s=>{s.put({salt:m.salt,iter:m.iter,chk:{iv:m.chk.iv,ct:m.chk.ct}},'meta');its.forEach(i=>s.put(i,'i:'+i.id))});V.meta={salt:m.salt,iter:m.iter,chk:m.chk};V.key=null;V.items=[];X.toast('Peti dipulihkan. Buka dengan master password backup.');render()}catch(e){X.toast('Fail Peti tidak sah')}};r.readAsText(f)},
+
+impCsv(el){const f=el.files[0];el.value='';if(!f)return;if(f.size>5e6)return X.toast('Fail terlalu besar');const rd=new FileReader();rd.onload=async()=>{try{const rows=parseCSV(rd.result),h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.indexOf(k);if(ix('tajuk')<0)throw 0;const g=(r,k)=>{const v=ix(k)<0?'':(r[ix(k)]||'').trim();return/^'[=+\-@]/.test(v)?v.slice(1):v},byN=Object.fromEntries(S.cats.map(c=>[c.n.toLowerCase(),c.id])),RP={harian:'d',mingguan:'w',bulanan:'m'},add=[];
+for(const r of rows.slice(1,2001)){const title=g(r,'tajuk').slice(0,200);if(!title)continue;const pr=g(r,'keutamaan'),pri=P[pr]?pr:'Biasa',date=DRE.test(g(r,'tarikh'))?g(r,'tarikh'):iso(),done=g(r,'status').toLowerCase()=='selesai';add.push({id:uid(),title,note:g(r,'penerangan').slice(0,2000),date,time:/^\d\d:\d\d$/.test(g(r,'masa'))?g(r,'masa'):'',cat:byN[g(r,'kategori').toLowerCase()]||S.cats[0].id,pri,rep:RP[g(r,'ulang').toLowerCase()]||'',rem:g(r,'peringatan').toLowerCase()=='ya',snd:g(r,'bunyi').toLowerCase()=='alarm'?'alarm':'rem',done,xp:done?1:0,next:done?1:0,fired:0,snooze:0,day:+date.slice(8),doneAt:0})}
+if(!add.length)throw 0;if(!await ask(`Tambah ${add.length} misi daripada CSV? (misi sedia ada tidak diganti)`))return;S.tasks.push(...add);save();X.toast(add.length+' misi diimport');render()}catch(e){X.toast('CSV tidak sah (perlu lajur "tajuk")')}};rd.readAsText(f)},
+vChangeForm(){if(!V.key)return;D.dataset.v=1;D.innerHTML=`<form onsubmit="X.vChange(event)"><h2>Tukar Master Password</h2><label class=f>Password semasa<input id=cp0 type=password required autocomplete=current-password></label><label class=f>Password baharu (min. 8)<input id=cp1 type=password required minlength=8 autocomplete=new-password></label><label class=f>Ulang password baharu<input id=cp2 type=password required minlength=8 autocomplete=new-password></label><div class=note>Semua item dienkripsi semula dengan salt dan kunci baharu.</div><div class=row style="margin-top:14px"><button type=button class="btn g" onclick="D.close()">Batal</button><button class="go g" id=cpg>Tukar</button></div></form>`;D.showModal()},
+async vChange(e){e.preventDefault();const a=$('#cp0').value,b=$('#cp1').value;if(b.length<8)return X.toast('Minimum 8 aksara');if(b!==$('#cp2').value)return X.toast('Password baharu tidak sama');const g=$('#cpg');g.disabled=true;g.textContent='Memproses...';try{try{await unseal(await kdf(a,ub64(V.meta.salt),V.meta.iter),V.meta.chk,'meta')}catch(x){g.disabled=false;g.textContent='Tukar';return X.toast('Password semasa salah')}
+const salt=crypto.getRandomValues(new Uint8Array(16)),it=600000,key=await kdf(b,salt,it),meta={salt:b64(salt),iter:it,chk:await seal(key,{ok:'INGAT'},'meta')},rows=[];for(const i of V.items)rows.push({id:i.id,...await seal(key,i,i.id)});
+await idb('v','readwrite',o=>{o.put(meta,'meta');rows.forEach(r=>o.put(r,'i:'+r.id))});V.meta=meta;V.key=key;vbump();delete D.dataset.v;D.close();sfx('save');X.toast('Master password ditukar')}catch(x){X.toast('Gagal menukar password');g.disabled=false;g.textContent='Tukar'}},
+async vReset(){if(!await ask('Padam Peti dan SEMUA kandungannya secara kekal?'))return;await idb('v','readwrite',o=>o.clear());V.meta=null;V.key=null;V.items=[];render();X.toast('Peti dipadam')}};
+window.X=X;
+document.addEventListener('keydown',e=>{if(e.key=='Escape')X.side(0)});
+document.addEventListener('pointerdown',()=>{ac();musicApply()},{once:true});
+document.addEventListener('visibilitychange',()=>{musicApply();if(!document.hidden)check()});
+$('#ov').addEventListener('click',()=>X.side(0));
+(async()=>{try{db=await openDB();S=norm(await idb('s','readonly',o=>o.get('state')));V.meta=(await idb('v','readonly',o=>o.get('meta')))||null}catch(e){S=norm(null);V.meta=null;X.toast('Penyimpanan tidak tersedia; data tidak akan kekal.')}
+if(window.claude&&claude.use){claude.use('downloads').then(d=>{window.__dls=d}).catch(()=>{});claude.use('dictation').then(d=>{X.dict=d}).catch(()=>{})}
+render();if(!window.claude&&'serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});setInterval(check,15000);check();if(S.theme&&new URLSearchParams(location.search).get('a')=='add'){history.replaceState(null,'',location.pathname);X.form()}})();
+
+</script>
+</body>
+</html>
